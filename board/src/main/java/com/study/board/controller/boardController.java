@@ -35,4 +35,11 @@ public class boardController {
 
         return "boardlist";
     }
+
+    @GetMapping("/board/view")//localhost:8090/board/view?id=1
+    public String boardView(Model model,Integer id){
+
+        model.addAttribute("board",boardService.boardview(id));
+        return "boardview";
+    }
 }
